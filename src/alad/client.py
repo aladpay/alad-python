@@ -4,7 +4,8 @@ import json
 import urllib.error
 import urllib.parse
 import urllib.request
-from typing import Any, Callable, Optional
+from collections.abc import Callable
+from typing import Any
 
 from .errors import AladError
 from .models import Checkout, VerifyResult
@@ -14,7 +15,7 @@ VERSION = "0.1.0"
 
 # A transport is (method, url, headers, body) -> (status_code, text). Injected
 # in tests; the default uses urllib.
-Transport = Callable[[str, str, "dict[str, str]", Optional[str]], "tuple[int, str]"]
+Transport = Callable[[str, str, "dict[str, str]", str | None], "tuple[int, str]"]
 
 
 def _urllib_transport(timeout: float) -> Transport:

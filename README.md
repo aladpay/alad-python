@@ -3,7 +3,7 @@
 Official Python client for the [Alad](https://alad.et) payments API — hosted
 checkout and payment verification for Ethiopian banks and wallets.
 
-No runtime dependencies; Python 3.9+.
+No runtime dependencies; Python 3.10+.
 
 ```bash
 pip install alad
