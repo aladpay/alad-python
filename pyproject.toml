@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "alad"
+version = "0.1.0"
+description = "Official Python client for the Alad payments API"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["alad", "payments", "ethiopia", "checkout", "telebirr", "cbe"]
+authors = [{ name = "Alad" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://alad.et"
+Repository = "https://github.com/aladpay/alad-python"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/alad"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]
+"examples/*" = ["T201"]
